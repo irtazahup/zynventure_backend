@@ -6,8 +6,12 @@ const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const { User, Product } = require('./database');
 const authenticateToken = require('./authMiddleware');
+const fs = require('fs');
+const path = require('path');
 
 const app = express();
+// Create a write stream to append logs to a file named 'access.log'
+const logStream = fs.createWriteStream(path.join(__dirname, 'access.log'), { flags: 'a' });
 
 // 👈 Updated: Pull from process.env with fallbacks
 const PORT = process.env.PORT || 3000;
@@ -24,10 +28,19 @@ if (!JWT_SECRET) {
 // Middleware 1: Standard JSON body parsing
 app.use(express.json());
 
-// Middleware 2: Logging every incoming request with Method and URL
+// --------------------------------------------------------
+// UPDATED LOGGING MIDDLEWARE
+// --------------------------------------------------------
 app.use((req, res, next) => {
     const timestamp = new Date().toISOString();
-    console.log(`[${timestamp}] ${req.method} request made to: ${req.url}`);
+    const logLine = `[${timestamp}] ${req.method} request made to: ${req.url}\n`;
+    
+    // 1. Log to the terminal console (so you can still see it live)
+    console.log(logLine.trim());
+    
+    // 2. Append the log line directly into the access.log text file
+    logStream.write(logLine);
+    
     next();
 });
 
@@ -217,6 +230,8 @@ app.delete('/api/products/:id', authenticateToken, async (req, res) => {
         return res.status(500).json({ error: 'Failed to delete data entry.' });
     }
 });
+
+
 
 // --------------------------------------------------------
 // SERVER INIT

@@ -40,3 +40,5 @@ I used REST CLIENT EXtension to test the APIS
 
 
 
+the logs for APi calss are being stored in access.log file 
+eg->[2026-06-22T12:33:39.672Z] POST request made to: /api/auth/login
