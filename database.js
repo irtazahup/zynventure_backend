@@ -52,7 +52,7 @@ sequelize.sync()
     .then(() => console.log('SQLite Relational Database & Tables Synced.'))
     .catch(err => console.error('Database sync error:', err));
 
-// CRITICAL FIX: Explicit named exports matching your require statement
+//explicitly map the models to the sequelize instance
 module.exports = {
     sequelize: sequelize,
     User: User,

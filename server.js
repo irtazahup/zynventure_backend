@@ -97,7 +97,7 @@ app.post('/api/auth/login', async (req, res) => {
         }
 
         // Verify password hash matching
-        // 👇 FIXED: Changed bcrypt to bcryptjs to match your import variable
+       
         const isMatch = await bcrypt.compare(password, user.password);
         if (!isMatch) {
             return res.status(400).json({ error: 'Invalid email or password.' });
@@ -128,7 +128,6 @@ app.post('/api/auth/reset-password', async (req, res) => {
         }
 
         // Hash the new password structure
-        // 👇 FIXED: Changed bcrypt to bcryptjs to match your import variable
         const hashedNewPassword = await bcrypt.hash(newPassword, 10);
         user.password = hashedNewPassword;
         await user.save();

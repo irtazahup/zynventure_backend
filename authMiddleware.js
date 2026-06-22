@@ -1,6 +1,9 @@
 const jwt = require('jsonwebtoken');
 
+//I am use to write this cod ein FastAPI more accuractly
+
 module.exports = (req, res, next) => {
+
     const authHeader = req.headers['authorization'];
     
     if (!authHeader || !authHeader.startsWith('Bearer ')) {
@@ -10,7 +13,7 @@ module.exports = (req, res, next) => {
     const token = authHeader.split(' ')[1];
 
     try {
-        // 👈 Updated: Use process.env.JWT_SECRET
+        
         const decoded = jwt.verify(token, process.env.JWT_SECRET);
         req.user = decoded; 
         next(); 
