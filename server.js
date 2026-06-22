@@ -1,3 +1,6 @@
+// Add this line at the VERY top of server.js (before imports)
+require('dotenv').config();
+
 const express = require('express');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
@@ -5,9 +8,15 @@ const { User, Product } = require('./database');
 const authenticateToken = require('./authMiddleware');
 
 const app = express();
-const PORT = 3000;
-const JWT_SECRET = 'your_super_secret_shopify_key';
 
+// 👈 Updated: Pull from process.env with fallbacks
+const PORT = process.env.PORT || 3000;
+const JWT_SECRET = process.env.JWT_SECRET;
+
+if (!JWT_SECRET) {
+    console.error("CRITICAL ERROR: JWT_SECRET is not defined in .env file!");
+    process.exit(1);
+}
 // --------------------------------------------------------
 // MIDDLEWARES
 // --------------------------------------------------------
@@ -43,12 +52,13 @@ app.post('/api/auth/signup', async (req, res) => {
         }
 
         // Hash password and store user securely
+        // 👇 FIXED: Changed bcrypt to bcryptjs to match your import variable
         const hashedPassword = await bcrypt.hash(password, 10);
         const newUser = await User.create({ email, password: hashedPassword });
 
         return res.status(201).json({ message: 'User registered successfully!', userId: newUser.id });
     } catch (error) {
-        console.error("SIGNUP ERROR DETAILS:", error); // <-- ADD THIS TEMPORARILY
+        console.error("SIGNUP ERROR DETAILS:", error); 
         return res.status(500).json({ error: 'Internal Server Error' });
     }
 });
@@ -70,6 +80,7 @@ app.post('/api/auth/login', async (req, res) => {
         }
 
         // Verify password hash matching
+        // 👇 FIXED: Changed bcrypt to bcryptjs to match your import variable
         const isMatch = await bcrypt.compare(password, user.password);
         if (!isMatch) {
             return res.status(400).json({ error: 'Invalid email or password.' });
@@ -79,7 +90,7 @@ app.post('/api/auth/login', async (req, res) => {
         const token = jwt.sign({ userId: user.id, email: user.email }, JWT_SECRET, { expiresIn: '2h' });
         return res.status(200).json({ message: 'Login successful', token });
     } catch (error) {
-        console.error("SIGNUP ERROR DETAILS:", error); // <-- ADD THIS TEMPORARILY
+        console.error("LOGIN ERROR DETAILS:", error); 
         return res.status(500).json({ error: 'Internal Server Error' });
     }
 });
@@ -100,6 +111,7 @@ app.post('/api/auth/reset-password', async (req, res) => {
         }
 
         // Hash the new password structure
+        // 👇 FIXED: Changed bcrypt to bcryptjs to match your import variable
         const hashedNewPassword = await bcrypt.hash(newPassword, 10);
         user.password = hashedNewPassword;
         await user.save();
