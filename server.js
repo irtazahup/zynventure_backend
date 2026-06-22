@@ -8,12 +8,16 @@ const { User, Product } = require('./database');
 const authenticateToken = require('./authMiddleware');
 const fs = require('fs');
 const path = require('path');
+const cors = require('cors');
+
 
 const app = express();
+//  2. Enable CORS for all origins (Great for development)
+app.use(cors());
 // Create a write stream to append logs to a file named 'access.log'
 const logStream = fs.createWriteStream(path.join(__dirname, 'access.log'), { flags: 'a' });
 
-// 👈 Updated: Pull from process.env with fallbacks
+//  Updated: Pull from process.env with fallbacks
 const PORT = process.env.PORT || 3000;
 const JWT_SECRET = process.env.JWT_SECRET;
 
@@ -65,7 +69,7 @@ app.post('/api/auth/signup', async (req, res) => {
         }
 
         // Hash password and store user securely
-        // 👇 FIXED: Changed bcrypt to bcryptjs to match your import variable
+       
         const hashedPassword = await bcrypt.hash(password, 10);
         const newUser = await User.create({ email, password: hashedPassword });
 

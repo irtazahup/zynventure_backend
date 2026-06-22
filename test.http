@@ -1,6 +1,6 @@
 ### Variable definitions
 @baseUrl = http://localhost:3000
-@authToken = YOUR_COPIED_JWT_TOKEN_HERE
+@authToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImVtYWlsIjoic2hvcGlmeV9kZXZAdGVzdC5jb20iLCJpYXQiOjE3ODIxMzY1NzQsImV4cCI6MTc4MjE0Mzc3NH0.fxj1-duqaTiAE8Yo_xNWCDW4yynbW6CPR0iulQLxYS0
 
 ### 1. Signup a New User
 POST {{baseUrl}}/api/auth/signup
@@ -26,11 +26,12 @@ Authorization: Bearer {{authToken}}
 Content-Type: application/json
 
 {
-    "title": "Shopify Premium Theme",
-    "price": 59.99,
+    "title": "Shoes ",
+    "price": 60.00,
     "inventory": 100
 }
 
 ### 4. Get All Products
 GET {{baseUrl}}/api/products
 Authorization: Bearer {{authToken}}
+
