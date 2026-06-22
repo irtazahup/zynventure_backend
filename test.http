@@ -1,0 +1,36 @@
+### Variable definitions
+@baseUrl = http://localhost:3000
+@authToken = YOUR_COPIED_JWT_TOKEN_HERE
+
+### 1. Signup a New User
+POST {{baseUrl}}/api/auth/signup
+Content-Type: application/json
+
+{
+    "email": "shopify_dev@test.com",
+    "password": "securepassword123"
+}
+
+### 2. Login to get Token
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+    "email": "shopify_dev@test.com",
+    "password": "securepassword123"
+}
+
+### 3. Create a Product (Requires Token)
+POST {{baseUrl}}/api/products
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+    "title": "Shopify Premium Theme",
+    "price": 59.99,
+    "inventory": 100
+}
+
+### 4. Get All Products
+GET {{baseUrl}}/api/products
+Authorization: Bearer {{authToken}}
